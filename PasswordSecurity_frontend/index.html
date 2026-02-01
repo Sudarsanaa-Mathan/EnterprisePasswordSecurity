@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DB2 Credential Security</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CryptoJS -->
+    <!--script src="libs/crypto-js.min.js"></script-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+    <div class="page">
+        <div class="card">
+            <div class="header">
+                <h1>DB2 Credential Security</h1>
+                <p>Enterprise Password Hashing & Validation</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">DB2 Password</label>
+                <input type="password" id="password" placeholder="Enter secure password">
+            </div>
+
+            <div class="actions">
+                <button class="secondary" onclick="checkPassword()">Check Strength</button>
+                <button class="primary" onclick="hashPassword()">Generate Hash</button>
+            </div>
+
+            <div class="status" id="strengthResult"></div>
+
+            <div class="form-group">
+                <label>Hashed Password (SHA-256)</label>
+                <textarea id="hashOutput" readonly placeholder="Hashed output will appear here"></textarea>
+            </div>
+
+            <div class="footer-note">
+                Passwords are hashed using one-way cryptographic functions.  
+                Decryption is intentionally not supported.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/strengthChecker.js"></script>
+    <script src="js/passwordHash.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
